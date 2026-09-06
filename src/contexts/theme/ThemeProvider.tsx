@@ -15,6 +15,11 @@ const getTheme = (theme: Theme): 'dark' | 'light' => {
   return theme
 }
 
+const getInitialTheme = (): Theme => {
+  if (typeof document === 'undefined') return 'system'
+  return (getCookie(THEME_STORAGE_KEY) as Theme | undefined) ?? 'system'
+}
+
 export interface ThemeProviderProps {
   children: ReactNode
 }
@@ -22,25 +27,18 @@ export interface ThemeProviderProps {
 export const ThemeProvider = ({ children }: ThemeProviderProps) => {
   const colorScheme = usePreferredColorScheme()
 
-  const [theme, setTheme] = useState<Theme>('system')
-  const [activeTheme, setActiveTheme] = useState<ActiveTheme>('light')
+  const [theme, setTheme] = useState<Theme>(getInitialTheme)
 
-  useLayoutEffect(() => {
-    const storedTheme = (getCookie(THEME_STORAGE_KEY) as Theme | undefined) ?? 'system'
-    setTheme(storedTheme)
-    setActiveTheme(getTheme(storedTheme))
-  }, [])
+  const activeTheme: ActiveTheme = useMemo(() => getTheme(theme), [theme, colorScheme])
 
   useLayoutEffect(() => {
     const root = document.documentElement
-    const nextActiveTheme = getTheme(theme)
 
-    setActiveTheme(nextActiveTheme)
     setCookie(THEME_STORAGE_KEY, theme, { path: '/' })
 
     root.classList.remove('light', 'dark')
-    root.classList.add(nextActiveTheme)
-  }, [theme, colorScheme])
+    root.classList.add(activeTheme)
+  }, [theme, activeTheme])
 
   const animate = async (x: number, y: number, theme: Theme) => {
     if (!document.startViewTransition) {
