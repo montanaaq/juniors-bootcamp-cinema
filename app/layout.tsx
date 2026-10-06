@@ -62,6 +62,7 @@ export default async function RootLayout({
       <body className="flex flex-1 flex-col">
         <div className="flex flex-1 flex-col px-4 py-8 sm:px-8 lg:px-16 lg:py-12 xl:px-30 xl:py-16">
           <Providers
+            initialTheme={initialTheme}
             user={user}
             defaultLocale={locale}
             locale={locale}

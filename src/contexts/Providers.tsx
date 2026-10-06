@@ -1,5 +1,6 @@
 'use client'
 
+import type { Theme } from './theme/ThemeContext'
 import type { ReactNode } from 'react'
 
 import { IntlProvider } from 'react-intl'
@@ -15,13 +16,21 @@ interface ProvidersProps {
   defaultLocale: string
   locale: string
   messages: Record<string, string>
+  initialTheme: Theme
 }
 
-export const Providers = ({ children, user, defaultLocale, locale, messages }: ProvidersProps) => {
+export const Providers = ({
+  children,
+  user,
+  defaultLocale,
+  locale,
+  messages,
+  initialTheme
+}: ProvidersProps) => {
   return (
     <UserProvider defaultUser={user}>
       <IntlProvider defaultLocale={defaultLocale} locale={locale} messages={messages}>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider initialTheme={initialTheme}>{children}</ThemeProvider>
       </IntlProvider>
     </UserProvider>
   )

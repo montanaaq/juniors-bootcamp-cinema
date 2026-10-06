@@ -4,32 +4,22 @@ import type { ActiveTheme, Theme } from './ThemeContext'
 import type { ReactNode } from 'react'
 
 import { THEME_STORAGE_KEY } from '@/constants'
-import { getCookie, setCookie, usePreferredColorScheme } from '@siberiacancode/reactuse'
+import { setCookie, usePreferredColorScheme } from '@siberiacancode/reactuse'
 import { useLayoutEffect, useMemo, useState } from 'react'
 
 import { ThemeContext } from './ThemeContext'
-import { getSystemTheme } from './utils'
-
-const getTheme = (theme: Theme): 'dark' | 'light' => {
-  if (theme === 'system') return getSystemTheme()
-  return theme
-}
-
-const getInitialTheme = (): Theme => {
-  if (typeof document === 'undefined') return 'system'
-  return (getCookie(THEME_STORAGE_KEY) as Theme | undefined) ?? 'system'
-}
-
 export interface ThemeProviderProps {
   children: ReactNode
+  initialTheme: Theme
 }
 
-export const ThemeProvider = ({ children }: ThemeProviderProps) => {
+export const ThemeProvider = ({ children, initialTheme }: ThemeProviderProps) => {
   const colorScheme = usePreferredColorScheme()
 
-  const [theme, setTheme] = useState<Theme>(getInitialTheme)
+  const [theme, setTheme] = useState<Theme>(initialTheme)
 
-  const activeTheme: ActiveTheme = useMemo(() => getTheme(theme), [theme, colorScheme])
+  const activeTheme: ActiveTheme =
+    theme === 'system' ? (colorScheme === 'dark' ? 'dark' : 'light') : theme
 
   useLayoutEffect(() => {
     const root = document.documentElement
