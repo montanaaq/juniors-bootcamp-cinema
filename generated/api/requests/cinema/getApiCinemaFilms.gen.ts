@@ -8,8 +8,7 @@ import type { ApicraftFetchesResponse, FetchesRequestParams } from '@siberiacanc
 
 import { instance } from '../../instance.gen'
 
-export type GetApiCinemaFilmsRequestParams =
-  FetchesRequestParams<CinemaControllerGetCinemaTodayData> | void
+export type GetApiCinemaFilmsRequestParams = FetchesRequestParams<CinemaControllerGetCinemaTodayData> | void
 
 export const getApiCinemaFilms = ({ config }: GetApiCinemaFilmsRequestParams = {}): Promise<
   ApicraftFetchesResponse<CinemaControllerGetCinemaTodayResponse>

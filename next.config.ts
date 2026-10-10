@@ -5,7 +5,11 @@ const nextConfig: NextConfig = {
     remotePatterns: [new URL('https://juniorsbootcamp.ru/api/**')]
   },
   reactCompiler: true,
-  reactStrictMode: false
+  reactStrictMode: false,
+  experimental: {
+    turbopackGc: true,
+    turbopackRustReactCompiler: true
+  }
 }
 
 export default nextConfig

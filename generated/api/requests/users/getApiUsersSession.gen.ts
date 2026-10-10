@@ -5,8 +5,7 @@ import type { ApicraftFetchesResponse, FetchesRequestParams } from '@siberiacanc
 
 import { instance } from '../../instance.gen'
 
-export type GetApiUsersSessionRequestParams =
-  FetchesRequestParams<UsersControllerSessionData> | void
+export type GetApiUsersSessionRequestParams = FetchesRequestParams<UsersControllerSessionData> | void
 
 export const getApiUsersSession = ({
   config,
