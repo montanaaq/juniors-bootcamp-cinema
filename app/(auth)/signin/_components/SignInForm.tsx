@@ -8,7 +8,11 @@ import { useRouter } from 'next/navigation'
 import { OtpCodeStep } from './OtpCodeStep'
 import { PhoneStep } from './PhoneStep'
 
-export const SignInForm = () => {
+interface SignInFormProps {
+  otpsUrl: string
+}
+
+export const SignInForm = ({ otpsUrl }: SignInFormProps) => {
   const router = useRouter()
   const { step, retryDelay, requestOtp, resendOtp, verifyCode, backToPhone, otpMutation } =
     useOtpAuth()
@@ -28,6 +32,7 @@ export const SignInForm = () => {
         <PhoneStep onSubmit={requestOtp} isLoading={otpMutation.isLoading} />
       ) : (
         <OtpCodeStep
+          otpsUrl={otpsUrl}
           retryDelay={retryDelay}
           onVerify={onVerify}
           resendOtp={resendOtp}

@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   title: 'Вход в аккаунт'
 }
 
-const SignInPage = () => <SignInForm />
+const SignInPage = () => (
+  <SignInForm otpsUrl={new URL('/api/v1/otps', process.env.BACKEND_URL).href} />
+)
 
 export default SignInPage

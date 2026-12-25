@@ -8,6 +8,7 @@ import { useState } from 'react'
 import type { OtpResponse, SignInResponse } from '@generated/api'
 
 interface OtpCodeStepProps {
+  otpsUrl: string
   retryDelay: number
   onVerify: (code: number) => Promise<SignInResponse>
   resendOtp: () => Promise<OtpResponse>
@@ -16,6 +17,7 @@ interface OtpCodeStepProps {
 }
 
 export const OtpCodeStep = ({
+  otpsUrl,
   retryDelay,
   onVerify,
   resendOtp,
@@ -64,6 +66,9 @@ export const OtpCodeStep = ({
         <h1 className="font-bold text-2xl">Проверочный код</h1>
       </div>
       <p className="font-medium text-lg">На указанный вами номер был отправлен проверочный код</p>
+      <a href={otpsUrl} target="_blank" rel="noopener noreferrer" className="w-fit underline">
+        Посмотреть коды входа
+      </a>
       <TextField
         label="Проверочный код"
         inputMode="numeric"
